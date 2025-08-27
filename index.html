@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Sentinels - Müsahibə Sualları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* İnter fontunu bütün səhifəyə tətbiq et */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hərəkətli arxa plan üçün canvas stili */
+        #animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #f0f4f8;
+        }
+
+        /* Akkordeon (açılan suallar) üçün stillər */
+        details {
+            transition: background-color 0.2s ease-in-out;
+        }
+        
+        details[open] {
+            background-color: #f8fafc;
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none; /* Defolt ox işarəsini gizlət */
+        }
+
+        summary::-webkit-details-marker {
+            display: none; /* Chrome/Safari üçün defolt ox işarəsini gizlət */
+        }
+
+        /* Akkordeon üçün xüsusi açma/bağlama işarəsi */
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #3b82f6;
+            transition: transform 0.3s ease-in-out;
+            float: right;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Hərəkətli arxa plan üçün canvas elementi -->
+    <canvas id="animated-bg"></canvas>
+
+    <div class="container mx-auto px-4 py-8 md:py-16 min-h-screen flex flex-col items-center justify-center">
+        <!-- Əsas məzmun qutusu -->
+        <div class="w-full max-w-4xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-10">
+            <!-- Başlıq hissəsi -->
+            <header class="text-center mb-8 md:mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-blue-600">Cyber Sentinels</h1>
+                <p class="text-slate-600 mt-2 text-lg">Kiber Təhlükəsizlik üzrə Müsahibə Sualları</p>
+            </header>
+
+            <!-- Suallar və Cavablar (Akkordeon) -->
+            <main class="space-y-4">
+                <!-- Sual 1 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">1. SSL və TLS nədir? Aralarındakı fərq nədən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>SSL (Secure Sockets Layer)</b> və <b>TLS (Transport Layer Security)</b>, internet üzərindən göndərilən məlumatların məxfiliyini və bütövlüyünü təmin edən kriptoqrafik protokollardır. Onlar veb server və brauzer arasında şifrələnmiş bir əlaqə yaradır.
+                        <br><b>Fərq:</b> TLS, SSL-in daha yeni və təkmilləşdirilmiş versiyasıdır. SSL-də olan bəzi təhlükəsizlik zəiflikləri TLS-də aradan qaldırılıb. Bu gün standart olaraq TLS istifadə olunur.
+                    </p>
+                </details>
+                
+                <!-- Sual 2 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">2. File upload zəifliyi necə bypass edilə bilər? Misal verin.</summary>
+                    <p class="mt-3 text-slate-700">
+                        File upload zəifliyi, təcavüzkarın serverə zərərli fayllar (məsələn, veb shell) yükləməsinə imkan verir. Bypass üsulları:
+                        <br>• <b>Content-Type dəyişdirmək:</b> Burp Suite kimi bir proksi vasitəsilə faylın `Content-Type` başlığını icazə verilən bir tipə (məsələn, `image/jpeg`) dəyişdirmək.
+                        <br>• <b>Fayl uzantısını manipulyasiya etmək:</b> `shell.php.jpg` kimi cüt uzantıdan istifadə etmək və ya `shell.pHp` kimi böyük/kiçik hərfləri qarışdırmaq.
+                        <br>• <b>Null Byte Injection:</b> `shell.php%00.jpg` kimi bir adla fayl yükləmək. Bəzi köhnə sistemlər null baytdan sonrakı hər şeyi nəzərə almır.
+                    </p>
+                </details>
+
+                <!-- Sual 3 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">3. Prepared Statement, Parameterized Query və Stored Procedure arasında fərqlər nələrdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        Bu üç mexanizm də SQL Injection hücumlarının qarşısını almaq üçün istifadə olunur, lakin işləmə prinsipləri fərqlidir:
+                        <br>• <b>Prepared Statements:</b> SQL sorğusunun şablonu əvvəlcədən tərtib edilir və verilənlər bazasına göndərilir. Sonra parametrlər ayrı-ayrılıqda göndərilir. Verilənlər bazası kodu və datanı ayırdığı üçün istifadəçi tərəfindən daxil edilən məlumat kod kimi icra edilə bilməz.
+                        <br>• <b>Parameterized Queries:</b> Prepared Statement-lərə çox bənzəyir. Əsas fərq, bəzi proqramlaşdırma dillərində və framework-lərdə bu terminlərin bir-birinin yerinə istifadə edilməsidir. Məqsəd eynidir: SQL kodunu istifadəçi məlumatından ayırmaq.
+                        <br>• <b>Stored Procedures:</b> Verilənlər bazası serverində saxlanılan və adı ilə çağırılan əvvəlcədən tərtib edilmiş SQL kod bloklarıdır. Tətbiq yalnız prosedur adını və parametrləri göndərir, SQL kodunun özünü yox. Bu da SQL Injection riskini azaldır.
+                    </p>
+                </details>
+
+                <!-- Sual 4 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">4. SQL Injection nədir? Necə bypass olunur? Qarşısı necə alınır? Hansı növləri mövcuddur?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>SQL Injection (SQLi)</b>, təcavüzkarın veb tətbiqin verilənlər bazasına göndərdiyi SQL sorğularına müdaxilə etməsinə imkan verən bir zəiflikdir.
+                        <br><b>Bypass:</b> Firewall və ya filtrləri keçmək üçün sorğular kodlaşdırıla (`URL encoding`, `hex encoding`), şərhlərdən (`--` və ya `/* */`) istifadə edilə bilər.
+                        <br><b>Qarşısının alınması:</b> Prepared Statements, Parameterized Queries, Stored Procedures istifadə etmək və istifadəçi tərəfindən daxil edilən bütün məlumatları yoxlamaq (input validation).
+                        <br><b>Növləri:</b> In-band (Error-based, UNION-based), Inferential (Blind SQLi: Boolean-based, Time-based) və Out-of-band SQLi.
+                    </p>
+                </details>
+
+                <!-- Sual 5 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">5. XSS (Cross-Site Scripting) nədir? Necə bypass olunur? Qarşısı necə alınır? Hansı növləri var?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>XSS</b>, təcavüzkarın digər istifadəçilərin brauzerində zərərli skriptlər (adətən JavaScript) icra etməsinə imkan verən bir veb təhlükəsizlik zəifliyidir.
+                        <br><b>Bypass:</b> Filtrləri keçmək üçün skriptlər kodlaşdırıla bilər (`HTML entities`, `hex`), hadisə idarəedicilərindən (`onerror`, `onload`) istifadə edilə bilər və ya `eval()` kimi funksiyalarla gizlədilə bilər.
+                        <br><b>Qarşısının alınması:</b> İstifadəçi tərəfindən daxil edilən məlumatları HTML səhifəsinə yerləşdirmədən əvvəl kodlaşdırmaq (Output Encoding), Content Security Policy (CSP) tətbiq etmək.
+                        <br><b>Növləri:</b> Stored XSS (zərərli skript verilənlər bazasında saxlanır), Reflected XSS (zərərli skript URL vasitəsilə qurbana göndərilir) və DOM-based XSS (zəiflik DOM-un manipulyasiyasından qaynaqlanır).
+                    </p>
+                </details>
+
+                <!-- Sual 6 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">6. Broken Access Control ilə Broken Authentication arasındakı fərq nədir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Broken Authentication (Sınıq Autentifikasiya):</b> İstifadəçinin kimliyini yoxlama prosesindəki zəifliklərdir. Məsələn, zəif şifrə siyasətləri, sessiya ID-lərinin URL-də ifşa olunması, Brute Force hücumlarına qarşı müdafiənin olmaması. Bu, "sən kimsən?" sualına cavab verir.
+                        <br><b>Broken Access Control (Sınıq Giriş Nəzarəti):</b> Autentifikasiyadan keçmiş bir istifadəçinin icazəsi olmayan hərəkətləri etməsinə imkan verən zəifliklərdir. Məsələn, adi bir istifadəçinin admin panelinə daxil ola bilməsi və ya başqa bir istifadəçinin məlumatlarını görə bilməsi (IDOR). Bu, "sən nə edə bilərsən?" sualına cavab verir.
+                    </p>
+                </details>
+
+                <!-- Sual 7 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">7. HSTS (HTTP Strict Transport Security) nədir? Hansı təhlükəsizlik problemlərinin qarşısını alır?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>HSTS</b>, veb serverin brauzerə yalnız HTTPS protokolu üzərindən əlaqə qurmasını bildirməsinə imkan verən bir təhlükəsizlik mexanizmidir. Brauzer bu siyasəti aldıqdan sonra müəyyən bir müddət ərzində həmin sayta edilən bütün HTTP sorğularını avtomatik olaraq HTTPS-ə yönləndirir.
+                        <br><b>Qarşısını aldığı problemlər:</b>
+                        <br>• <b>SSL Stripping (Downgrade Attacks):</b> Təcavüzkarın HTTPS əlaqəsini HTTP-yə endirməsinin qarşısını alır.
+                        <br>• <b>Cookie Hijacking:</b> Təhlükəsiz olmayan HTTP əlaqəsi üzərindən sessiya kukilərinin oğurlanmasını əngəlləyir.
+                    </p>
+                </details>
+
+                <!-- Sual 8 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">8. Session Storage ilə Local Storage arasında fərq nədən ibarətdir? Təhlükəsizlik baxımından hansı risklər var?</summary>
+                    <p class="mt-3 text-slate-700">
+                        Hər ikisi brauzerdə məlumat saxlamaq üçün istifadə olunur, lakin fərqləri var:
+                        <br>• <b>Local Storage:</b> Məlumatlar brauzer bağlandıqdan sonra da qalır və manuel olaraq silinənə qədər saxlanılır. Eyni domendəki bütün pəncərələr və tablar arasında paylaşılır.
+                        <br>• <b>Session Storage:</b> Məlumatlar yalnız cari sessiya (tab və ya pəncərə) üçün saxlanılır. Tab bağlandıqda məlumatlar silinir.
+                        <br><b>Təhlükəsizlik Riskləri:</b> Hər ikisi də client-side olduğu üçün XSS hücumlarına qarşı həssasdır. Əgər bir təcavüzkar saytda XSS zəifliyi tapsa, həm Local, həm də Session Storage-də saxlanılan məlumatları (məsələn, tokenlər) oğurlaya bilər. Buna görə də həssas məlumatları burada saxlamaq tövsiyə edilmir.
+                    </p>
+                </details>
+                
+                <!-- Sual 9 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">9. WAF (Web Application Firewall) ilə Next-Generation Firewall arasındakı fərqlər nələrdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>WAF (Web Application Firewall):</b> OSI modelinin 7-ci qatında (Application Layer) işləyir. Xüsusi olaraq veb tətbiqləri SQL Injection, XSS, CSRF kimi hücumlardan qorumaq üçün nəzərdə tutulub. HTTP/HTTPS trafikini analiz edir.
+                        <br><b>Next-Generation Firewall (NGFW):</b> Ənənəvi firewall-ların funksiyalarını (paket filtrləmə, stateful inspection) daha qabaqcıl xüsusiyyətlərlə birləşdirir. Adətən 3-cü və 4-cü qatlarda işləsə də, 7-ci qatda da görünürlük təmin edir. Xüsusiyyətlərinə Intrusion Prevention System (IPS), tətbiq nəzarəti və dərin paket yoxlaması (DPI) daxildir. WAF qədər veb tətbiq hücumlarına qarşı dərin ixtisaslaşmayıb.
+                    </p>
+                </details>
+                
+                <!-- Sual 10 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">10. Web Server ilə Application Server arasındakı fərq nədən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Web Server (məsələn, Apache, Nginx):</b> Əsas vəzifəsi statik məzmunu (HTML, CSS, şəkillər) istifadəçilərə çatdırmaqdır. HTTP sorğularını qəbul edir və cavablandırır.
+                        <br><b>Application Server (məsələn, Tomcat, JBoss):</b> Dinamik məzmun yaratmaq və biznes məntiqini icra etmək üçün nəzərdə tutulub. Adətən bir veb serverə əlavə olaraq işləyir və verilənlər bazası ilə əlaqə qurur, mürəkkəb əməliyyatları yerinə yetirir.
+                    </p>
+                </details>
+                
+                <!-- Sual 11 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">11. Cyber Kill Chain modeli nədir? Hansı mərhələlərdən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Cyber Kill Chain</b>, Lockheed Martin tərəfindən hazırlanmış və bir kiberhücumun mərhələlərini təsvir edən bir modeldir. Müdafiəçilərə hücumun hansı mərhələdə olduğunu anlamağa və onu dayandırmağa kömək edir. 7 mərhələdən ibarətdir:
+                        <br>1. <b>Reconnaissance (Kəşfiyyat):</b> Hədəf haqqında məlumat toplama.
+                        <br>2. <b>Weaponization (Silahlandırma):</b> Zərərli proqramın (məsələn, virus, exploit) hazırlanması.
+                        <br>3. <b>Delivery (Çatdırılma):</b> Zərərli proqramın hədəfə göndərilməsi (məsələn, phishing e-poçtu ilə).
+                        <br>4. <b>Exploitation (İstismar):</b> Hədəf sistemdəki bir zəiflikdən istifadə edərək kodun icra edilməsi.
+                        <br>5. <b>Installation (Quraşdırma):</b> Zərərli proqramın sistemdə daimi qalmaq üçün özünü quraşdırması (backdoor).
+                        <br>6. <b>Command & Control (C2):</b> Zərərli proqramın təcavüzkarın serveri ilə əlaqə qurması.
+                        <br>7. <b>Actions on Objectives (Hədəfə Yönəlik Fəaliyyətlər):</b> Təcavüzkarın əsas məqsədini həyata keçirməsi (məlumat oğurlamaq, sistemi sıradan çıxarmaq).
+                    </p>
+                </details>
+                
+                <!-- Sual 12 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">12. Heap və Stack arasındakı fərq nədən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Stack:</b> Statik yaddaş ayırması üçün istifadə olunur. Yaddaş kompilyasiya zamanı ayrılır. Funksiya çağırışları, lokal dəyişənlər burada saxlanılır. Yaddaşın idarə olunması avtomatikdir (LIFO - Last-In, First-Out prinsipi ilə) və çox sürətlidir. Yaddaş həcmi məhduddur.
+                        <br><b>Heap:</b> Dinamik yaddaş ayırması üçün istifadə olunur. Yaddaş proqramın işləməsi zamanı (runtime) ayrılır. Obyektlər və böyük data strukturları burada saxlanılır. Yaddaşın idarə olunması proqramçı tərəfindən (məsələn, C++-da `new`/`delete`) və ya Garbage Collector tərəfindən (məsələn, Java, C#) həyata keçirilir. Stack-ə nisbətən daha yavaşdır, lakin daha böyük yaddaş sahəsi təqdim edir.
+                    </p>
+                </details>
+
+                <!-- Sual 13 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">13. On-Premise və Cloud arasındakı fərq nədən ibarətdir? Təhlükəsizlik baxımından hansı üstünlükləri və riskləri var?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>On-Premise:</b> İnfrastrukturun (serverlər, şəbəkə avadanlıqları) şirkətin öz fiziki məkanında yerləşdirilməsi və idarə edilməsidir.
+                        <br>• <b>Üstünlükləri:</b> Məlumatlar və sistemlər üzərində tam nəzarət, yüksək məxfilik tələb edən tətbiqlər üçün uyğundur.
+                        <br>• <b>Riskləri:</b> Yüksək ilkin investisiya və baxım xərcləri, fiziki təhlükəsizlik şirkətin məsuliyyətidir, miqyaslanma çətindir.
+                        <br><br>
+                        <b>Cloud (Bulud):</b> İnfrastrukturun üçüncü tərəf provayder (məsələn, AWS, Azure, Google Cloud) tərəfindən təmin edilməsi və internet üzərindən istifadə edilməsidir.
+                        <br>• <b>Üstünlükləri:</b> Aşağı ilkin xərc, asan miqyaslanma, provayder tərəfindən təmin edilən fiziki təhlükəsizlik və yüksək davamlılıq.
+                        <br>• <b>Riskləri:</b> Məlumatlar üzərində nəzarətin azalması, provayderdən asılılıq, səhv konfiqurasiyalar nəticəsində yaranan təhlükəsizlik boşluqları.
+                    </p>
+                </details>
+
+                <!-- Sual 14 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">14. OS Command Injection nədir? Necə istismar olunur? Qarşısını necə almaq olar?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>OS Command Injection</b>, təcavüzkarın veb tətbiq vasitəsilə serverin əməliyyat sistemində istədiyi əmrləri icra etməsinə imkan verən bir zəiflikdir. Bu, adətən tətbiqin istifadəçi tərəfindən daxil edilən məlumatları yoxlamadan sistem əmrlərinə daxil etməsi nəticəsində baş verir.
+                        <br><b>İstismar:</b> Təcavüzkar, mövcud əmrin sonuna `&`, `&&`, `|`, `||`, `;` kimi metacharacter-lər əlavə edərək öz əmrini icra edə bilər. Məsələn, bir IP ünvanını ping edən tətbiqə `8.8.8.8; ls -la` daxil edərək həm ping əmrini, həm də `ls -la` əmrini icra edə bilər.
+                        <br><b>Qarşısının alınması:</b> İstifadəçi tərəfindən daxil edilən məlumatlarla sistem əmrləri çağırmaqdan çəkinmək. Mümkünsə, proqramlaşdırma dilinin daxili funksiyalarından istifadə etmək. Mütləqdirsə, daxil edilən məlumatları ciddi şəkildə yoxlamaq və təhlükəli simvolları filtrləmək (input sanitization).
+                    </p>
+                </details>
+
+                <!-- Sual 15 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">15. CSRF (Cross-Site Request Forgery) nədir? Qarşısı necə alınır?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>CSRF</b>, təcavüzkarın autentifikasiyadan keçmiş bir istifadəçini onun xəbəri olmadan istənməyən bir hərəkəti (məsələn, şifrəni dəyişmək, pul köçürmək) etməyə məcbur etdiyi bir hücum növüdür. Təcavüzkar, qurbanın brauzerini hədəf sayta saxta bir sorğu göndərməyə vadar edir. Brauzer sorğu ilə birlikdə avtomatik olaraq sessiya kukilərini də göndərdiyi üçün sayt bu sorğunun legitim istifadəçidən gəldiyini düşünür.
+                        <br><b>Qarşısının alınması:</b>
+                        <br>• <b>Anti-CSRF Tokens:</b> Hər sessiya üçün unikal və təsadüfi bir token yaradılır və hər forma sorğusuna gizli bir sahə kimi əlavə olunur. Server sorğunu qəbul etdikdə bu tokeni yoxlayır.
+                        <br>• <b>SameSite Cookie Attribute:</b> Kukilərin `SameSite` atributunu `Strict` və ya `Lax` olaraq təyin etmək, onların kənar saytlardan gələn sorğularla göndərilməsinin qarşısını alır.
+                        <br>• <b>Referer Header yoxlaması:</b> Sorğunun mənbəyini yoxlamaq, lakin bu həmişə etibarlı deyil.
+                    </p>
+                </details>
+                
+                <!-- Sual 16 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">16. Directory Traversal (Path Traversal) zəifliyi nədir? Necə istismar olunur?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Directory Traversal</b>, təcavüzkarın veb serverin kök qovluğundan (web root) kənarda yerləşən fayllara və qovluqlara daxil olmasına imkan verən bir zəiflikdir. Bu, adətən tətbiqin istifadəçi tərəfindən təmin edilən fayl adlarını düzgün yoxlamaması nəticəsində baş verir.
+                        <br><b>İstismar:</b> Təcavüzkar, fayl yoluna `../` (bir qovluq yuxarı çıxmaq üçün) ardıcıllığını daxil edərək fayl sistemində gəzə bilər. Məsələn, `https://example.com/view?file=../../../etc/passwd` sorğusu ilə serverin şifrə faylını oxumağa cəhd edə bilər.
+                    </p>
+                </details>
+                
+                <!-- Sual 17 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">17. XXE (XML External Entity) zəifliyi nədir? Necə qarşısı alınır?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>XXE</b>, zəif konfiqurasiya edilmiş bir XML parser-dən qaynaqlanan bir zəiflikdir. Tətbiq, istifadəçi tərəfindən təmin edilən XML məlumatını emal edərkən xarici bir varlığa (external entity) müraciət edərsə, təcavüzkar bu xüsusiyyətdən istifadə edərək serverdəki lokal faylları oxuya, daxili şəbəkəni skan edə (SSRF vasitəsilə) və ya xidmətdən imtina (Denial of Service) hücumları həyata keçirə bilər.
+                        <br><b>Qarşısının alınması:</b> Ən təsirli yol, istifadə olunan XML parser-də xarici varlıqların (external entities) və DTD (Document Type Definition) emalının tamamilə söndürülməsidir.
+                    </p>
+                </details>
+                
+                <!-- Sual 18 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">18. SSRF (Server-Side Request Forgery) nədir? Real həyatda necə istifadə oluna bilər?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>SSRF</b>, təcavüzkarın serveri öz adından istədiyi bir ünvana sorğu göndərməyə məcbur etdiyi bir zəiflikdir. Bu, serverin daxili şəbəkəsindəki resurslara (adətən kənardan əlçatan olmayan) giriş əldə etməyə imkan verir.
+                        <br><b>Real həyatda istifadəsi:</b> Təcavüzkar, bulud mühitində işləyən bir serveri istismar edərək, adətən yalnız serverin özündən əlçatan olan metadata xidmətinə (`169.254.169.254`) sorğu göndərə bilər. Bu sorğu vasitəsilə həmin serverə aid olan gizli açarları (access keys), şifrələri və digər həssas məlumatları əldə edə bilər.
+                    </p>
+                </details>
+                
+                <!-- Sual 19 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">19. IDOR (Insecure Direct Object Reference) nədir? Misal verin.</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>IDOR</b>, bir giriş nəzarəti (access control) zəifliyidir. Tətbiq, istifadəçinin birbaşa müraciət etdiyi obyektə (məsələn, fayl, verilənlər bazası qeydi) həqiqətən icazəsi olub-olmadığını yoxlamadıqda baş verir. Təcavüzkar, sadəcə olaraq URL-dəki və ya sorğudakı bir parametri (adətən bir ID) dəyişdirərək başqa istifadəçilərin məlumatlarına daxil ola bilər.
+                        <br><b>Misal:</b> Bir istifadəçi öz hesab məlumatlarına baxmaq üçün `https://example.com/account?id=101` ünvanına daxil olur. Təcavüzkar, URL-dəki `id` parametrini `102` olaraq dəyişdirir (`https://example.com/account?id=102`) və əgər sistem giriş nəzarəti yoxlaması etmirsə, 102 ID-li istifadəçinin hesab məlumatlarını görür.
+                    </p>
+                </details>
+                
+                <!-- Sual 20 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">20. Race Condition zəifliyi nədir? Veb tətbiqlərdə necə baş verir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Race Condition</b>, bir sistemin və ya tətbiqin iki və ya daha çox əməliyyatın ardıcıllığına və ya vaxtına həssas olduğu zaman yaranan bir zəiflikdir. Təcavüzkar, əməliyyatlar arasındakı kiçik zaman pəncərəsindən (time-of-check-to-time-of-use - TOCTOU) istifadə edərək sistemin gözlənilməz davranışına səbəb ola bilər.
+                        <br><b>Veb tətbiqlərdə:</b> Bir e-ticarət saytında istifadəçinin bir endirim kuponunu yalnız bir dəfə istifadə etməsinə icazə verildiyini düşünün. Təcavüzkar, eyni kuponu istifadə etmək üçün eyni anda çox sayda sorğu göndərə bilər. Əgər sistem birinci sorğuda kuponun etibarlı olduğunu yoxladıqdan sonra, lakin onu etibarsız etmədən əvvəl digər sorğuları da emal edərsə, kupon bir neçə dəfə istifadə edilə bilər.
+                    </p>
+                </details>
+                
+              <details class="border border-slate-200 rounded-lg p-4 bg-white">
+    <summary class="font-semibold text-lg text-slate-900 cursor-pointer">21. Clickjacking hücumu nədir? Qarşısını almaq üçün hansı HTTP header istifadə olunur?</summary>
+    <div class="mt-3 text-slate-900">
+        <p><b>Clickjacking</b> (və ya UI Redress Attack), təcavüzkarın istifadəçini fərqində olmadan istənməyən bir hərəkəti etməyə (məsələn, bir düyməyə basmağa, bir linkə klikləməyə) məcbur etdiyi bir hücumdur. Bu, adətən hədəf veb səhifəni şəffaf bir <code>&lt;iframe&gt;</code> içərisinə yerləşdirərək və onu aldadıcı bir interfeysin üzərinə qoyaraq həyata keçirilir.</p>
+        <p><b>Qarşısının alınması:</b> Brauzerə səhifənin <code>&lt;iframe&gt;</code>, <code>&lt;frame&gt;</code>, <code>&lt;embed&gt;</code> və ya <code>&lt;object&gt;</code> daxilində göstərilməsinə icazə verilib-verilmədiyini bildirmək üçün aşağıdakı HTTP başlıqlarından istifadə olunur:</p>
+        <ul class="list-disc ml-5">
+            <li><b>X-Frame-Options</b> (dəyərləri: DENY, SAMEORIGIN)</li>
+            <li><b>Content-Security-Policy (CSP)</b> direktivi: frame-ancestors 'none' və ya frame-ancestors 'self'</li>
+        </ul>
+    </div>
+</details>
+
+                
+                <!-- Sual 22 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">22. JWT (JSON Web Token) nədir? Hansı zəiflikləri ola bilər?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>JWT</b>, iki tərəf arasında məlumatları JSON obyekti kimi təhlükəsiz şəkildə ötürmək üçün kompakt və özündə məlumat saxlayan bir standartdır (RFC 7519). Adətən autentifikasiya və avtorizasiya məqsədləri üçün istifadə olunur. Üç hissədən ibarətdir: Başlıq (Header), Yük (Payload) və İmza (Signature).
+                        <br><b>Zəiflikləri:</b>
+                        <br>• <b>Alqoritm olmaması (alg: none):</b> İmza yoxlamasını atlamaq üçün başlığında alqoritmin `none` olaraq təyin edilməsi.
+                        <br>• <b>Zəif Gizli Açar (Weak Secret Key):</b> İmzalama üçün istifadə olunan gizli açarın asanlıqla tapıla bilməsi (brute-force).
+                        <br>• <b>Həssas Məlumatların Yükdə Saxlanması:</b> Yük hissəsi yalnız Base64 ilə kodlaşdırıldığı üçün asanlıqla deşifrə edilə bilər. Buna görə də burada şifrə kimi həssas məlumatlar saxlanmamalıdır.
+                        <br>• <b>İmza yoxlamasının düzgün aparılmaması.</b>
+                    </p>
+                </details>
+                
+                <!-- Sual 23 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">23. Password Hashing və Encryption fərqi nədən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Encryption (Şifrələmə):</b> İki tərəfli bir prosesdir. Məlumat (plaintext) bir alqoritm və açar vasitəsilə oxunmaz formata (ciphertext) çevrilir və eyni və ya fərqli bir açarla geri qaytarıla (deşifrə edilə) bilər. Məqsəd məlumatın məxfiliyini qorumaqdır, lakin orijinal məlumata ehtiyac var.
+                        <br><b>Hashing (Heşləmə):</b> Tək tərəfli bir prosesdir. Məlumat (məsələn, şifrə) bir alqoritm vasitəsilə sabit uzunluqlu bir heş dəyərinə çevrilir. Bu prosesi geri qaytarmaq (heşdən orijinal məlumatı əldə etmək) praktiki olaraq mümkün deyil. Məqsəd məlumatın bütövlüyünü yoxlamaqdır. Şifrələr verilənlər bazasında heşlənmiş formada saxlanmalıdır.
+                    </p>
+                </details>
+                
+                <!-- Sual 24 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">24. Zero-Day zəiflik nədir? Şirkətlər bu risklə necə mübarizə aparır?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Zero-Day zəifliyi</b>, proqram təminatı istehsalçısı tərəfindən hələ aşkar edilməmiş və düzəliş (patch) yayımlanmamış bir təhlükəsizlik boşluğudur. Təcavüzkarlar bu zəifliyi aşkar etdikdə, istehsalçının onu düzəltmək üçün "sıfır günü" olur.
+                        <br><b>Mübarizə üsulları:</b>
+                        <br>• <b>Proaktiv Təhlükəsizlik Tədbirləri:</b> WAF, IPS/IDS kimi sistemlər qeyri-adi davranışları aşkarlayaraq naməlum hücumları bloklaya bilər.
+                        <br>• <b>Bug Bounty Proqramları:</b> Təhlükəsizlik tədqiqatçılarını zəiflikləri aşkar etməyə və məsuliyyətli şəkildə bildirməyə təşviq etmək.
+                        <br>• <b>Dərin Müdafiə (Defense in Depth):</b> Birdən çox təhlükəsizlik qatı tətbiq etmək ki, bir qat keçilsə belə, digərləri hücumu dayandıra bilsin.
+                        <br>• <b>Sürətli Patch İdarəetməsi:</b> Düzəlişlər yayımlandıqda onları dərhal tətbiq etmək üçün çevik proseslərə sahib olmaq.
+                    </p>
+                </details>
+                
+                <!-- Sual 25 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">25. Red Team və Blue Team arasındakı fərq nədən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Red Team (Qırmızı Komanda):</b> Hücum tərəfidir. Real təcavüzkarların taktika, texnika və prosedurlarını (TTPs) təqlid edərək bir təşkilatın təhlükəsizlik müdafiəsini yoxlayır. Məqsəd zəiflikləri tapmaq və müdafiənin effektivliyini qiymətləndirməkdir. Onlar "hücum edən" rolunu oynayırlar.
+                        <br><b>Blue Team (Mavi Komanda):</b> Müdafiə tərəfidir. Təşkilatın şəbəkəsini və sistemlərini Red Team və real təcavüzkarların hücumlarından qorumaq üçün məsuliyyət daşıyır. Onlar təhlükəsizlik monitorinqi, insidentlərə reaksiya və müdafiə sistemlərinin gücləndirilməsi ilə məşğul olurlar. Onlar "müdafiə edən" rolunu oynayırlar.
+                    </p>
+                </details>
+                
+                <!-- Sual 26 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">26. SOC (Security Operations Center) nədir? Əsas vəzifələri hansılardır?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>SOC</b>, bir təşkilatın təhlükəsizlik vəziyyətini davamlı olaraq monitorinq edən, təhlükəsizlik insidentlərini aşkarlayan, analiz edən və onlara reaksiya verən mərkəzləşdirilmiş bir komandadır.
+                        <br><b>Əsas vəzifələri:</b>
+                        <br>• <b>Davamlı Monitorinq:</b> Şəbəkə, serverlər, tətbiqlər və son nöqtələrdən gələn loqları və hadisələri izləmək.
+                        <br>• <b>Təhdidlərin Aşkarlanması:</b> Potensial təhlükəsizlik pozuntularını və şübhəli fəaliyyətləri müəyyən etmək.
+                        <br>• <b>İnsidentlərə Reaksiya (Incident Response):</b> Aşkarlanan insidentləri təsdiqləmək, təsirini məhdudlaşdırmaq, aradan qaldırmaq və bərpa etmək.
+                        <br>• <b>Təhdid Kəşfiyyatı (Threat Intelligence):</b> Yeni hücum tendensiyaları və təhdidlər haqqında məlumat toplamaq və analiz etmək.
+                    </p>
+                </details>
+                
+                <!-- Sual 27 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">27. Threat Modeling nədir? Hansı mərhələlərdən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>Threat Modeling (Təhdid Modelləşdirməsi)</b>, potensial təhdidləri və zəiflikləri proaktiv şəkildə müəyyən etmək, sıralamaq və onlara qarşı müdafiə tədbirləri görmək üçün strukturlaşdırılmış bir yanaşmadır. Bu proses adətən proqram təminatının inkişafının ilkin mərhələlərində aparılır.
+                        <br><b>Əsas mərhələləri (ümumi olaraq):</b>
+                        <br>1. <b>Tətbiqi Anlamaq (Decomposition):</b> Sistemin komponentlərini, data axınlarını və güvən sərhədlərini müəyyən etmək.
+                        <br>2. <b>Təhdidləri Müəyyən Etmək (Threat Identification):</b> Potensial hücumları və zəiflikləri tapmaq (məsələn, STRIDE metodologiyasından istifadə edərək: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege).
+                        <br>3. <b>Riskləri Qiymətləndirmək (Risk Assessment):</b> Hər bir təhdidin baş vermə ehtimalını və potensial təsirini qiymətləndirmək.
+                        <br>4. <b>Müdafiə Tədbirləri Görmək (Mitigation):</b> Aşkarlanan riskləri azaltmaq və ya aradan qaldırmaq üçün təhlükəsizlik nəzarətləri tətbiq etmək.
+                    </p>
+                </details>
+                
+                <!-- Sual 28 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">28. DevSecOps nədir? CI/CD proseslərində təhlükəsizlik necə tətbiq olunur?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>DevSecOps (Development, Security, and Operations)</b>, proqram təminatının inkişafı həyat dövrünün (SDLC) hər mərhələsinə təhlükəsizliyin inteqrasiya edilməsi fəlsəfəsidir. Məqsəd təhlükəsizliyi sonradan əlavə edilən bir addım kimi deyil, bütün prosesin ayrılmaz bir hissəsi etməkdir ("Shift Left" prinsipi).
+                        <br><b>CI/CD-də tətbiqi:</b>
+                        <br>• <b>CI (Continuous Integration):</b> Kod yazıldıqca avtomatik olaraq statik tətbiq təhlükəsizliyi testi (SAST) alətləri ilə yoxlanılır, asılılıqların (dependencies) zəiflikləri skan edilir (SCA).
+                        <br>• <b>CD (Continuous Delivery/Deployment):</b> Tətbiq test mühitinə yerləşdirildikdən sonra dinamik tətbiq təhlükəsizliyi testi (DAST) alətləri ilə avtomatik yoxlanılır. Konteyner imicləri zəifliklərə qarşı skan edilir. İnfrastrukturun kod (IaC) şablonları təhlükəsizlik qaydalarına uyğunluq üçün yoxlanılır.
+                    </p>
+                </details>
+                
+                <!-- Sual 29 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">29. SIEM (Security Information and Event Management) nədir? Real həyatda necə istifadə olunur?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>SIEM</b>, bir təşkilatın IT infrastrukturundakı müxtəlif mənbələrdən (şəbəkə cihazları, serverlər, tətbiqlər) təhlükəsizlik məlumatlarını və hadisə loqlarını toplayan, birləşdirən, analiz edən və real zamanlı xəbərdarlıqlar yaradan bir texnologiyadır.
+                        <br><b>Real həyatda istifadəsi:</b> Bir şirkətin daxili şəbəkəsindəki bir istifadəçinin hesabına qısa müddət ərzində fərqli coğrafi mövqelərdən çoxsaylı uğursuz giriş cəhdləri olur (firewall loqları). Eyni zamanda, həmin istifadəçinin kompüterindən daxili fayl serverinə qeyri-adi həcmdə məlumat ötürülməsi aşkarlanır (server loqları). SIEM sistemi bu iki fərqli hadisəni əlaqələndirərək bunun potensial bir hesab kompromisi və məlumat sızması cəhdi olduğunu anlayır və dərhal SOC analitiklərinə yüksək prioritetli bir xəbərdarlıq göndərir.
+                    </p>
+                </details>
+                
+                <!-- Sual 30 -->
+                <details class="border border-slate-200 rounded-lg p-4">
+                    <summary class="font-semibold text-lg text-slate-900">30. MITRE ATT&CK framework nədir? Cyber Kill Chain ilə fərqi nədən ibarətdir?</summary>
+                    <p class="mt-3 text-slate-700">
+                        <b>MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge)</b>, real dünyadakı kiberhücumlara əsaslanan təcavüzkar taktikaları və texnikalarının qlobal miqyasda əlçatan bir bilik bazasıdır. O, təcavüzkarların hücumun müxtəlif mərhələlərində hansı üsullardan istifadə etdiyini detallı şəkildə təsvir edir.
+                        <br><b>Fərqi:</b>
+                        <br>• <b>Səviyyə:</b> Cyber Kill Chain yüksək səviyyəli və xətti bir modeldir, hücumun 7 mərhələsini göstərir. ATT&CK isə daha dərin və detallıdır, yüzlərlə fərqli texnikanı 14 taktika altında təsnif edir.
+                        <br>• <b>Struktur:</b> Kill Chain hücumun başlanğıcdan sona qədər necə irəlilədiyini göstərən ardıcıl bir zəncirdir. ATT&CK isə bir matris kimidir və təcavüzkarların müxtəlif mərhələlərdə istifadə edə biləcəyi texnikaları göstərir, bu proses həmişə xətti olmaya bilər. ATT&CK "hücum necə edildi?" sualına daha ətraflı cavab verir.
+                    </p>
+                </details>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Hərəkətli arxa plan üçün sadə JavaScript kodu
+        const canvas = document.getElementById('animated-bg');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        let particles = [];
+        const particleCount = 50;
+
+        // Təsadüfi dəyər yaradan köməkçi funksiya
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        // Zərrəcik (particle) obyekti
+        function Particle(x, y, size, color, speedX, speedY) {
+            this.x = x;
+            this.y = y;
+            this.size = size;
+            this.color = color;
+            this.speedX = speedX;
+            this.speedY = speedY;
+        }
+
+        Particle.prototype.draw = function() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+
+        Particle.prototype.update = function() {
+            if (this.x + this.size > width || this.x - this.size < 0) {
+                this.speedX = -this.speedX;
+            }
+            if (this.y + this.size > height || this.y - this.size < 0) {
+                this.speedY = -this.speedY;
+            }
+            this.x += this.speedX;
+            this.y += this.speedY;
+        }
+
+        // Zərrəcikləri yarat
+        function init() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                const size = random(1, 3);
+                const x = random(size, width - size);
+                const y = random(size, height - size);
+                const speedX = random(-0.5, 0.5);
+                const speedY = random(-0.5, 0.5);
+                const color = 'rgba(59, 130, 246, 0.5)'; // Mavi rəng
+                particles.push(new Particle(x, y, size, color, speedX, speedY));
+            }
+        }
+
+        // Animasiya dövrü
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, width, height);
+
+            for (const particle of particles) {
+                particle.update();
+                particle.draw();
+            }
+        }
+
+        // Pəncərə ölçüsü dəyişdikdə canvası yenidən ölçüləndir
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
